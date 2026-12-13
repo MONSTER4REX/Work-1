@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { GiftIcon, type GiftKind } from "./gift-icon";
 
@@ -11,9 +12,10 @@ const GIFTS: { kind: GiftKind; name: string; value: number }[] = [
   { kind: "rocket", name: "Rocket", value: 520 },
 ];
 
-const HOSTS: Record<Side, { name: string; initials: string; topic: string }> = {
-  violet: { name: "Aanya", initials: "A", topic: "Bollywood unplugged" },
-  pink: { name: "Kabir", initials: "K", topic: "Late night stand-up" },
+// Demo hosts. Photos: Unsplash License, see public/people/CREDITS.md
+const HOSTS: Record<Side, { name: string; photo: string; topic: string }> = {
+  violet: { name: "Aanya", photo: "/people/aanya.jpg", topic: "Bollywood unplugged" },
+  pink: { name: "Kabir", photo: "/people/kabir.jpg", topic: "Late night stand-up" },
 };
 
 const ROUND_SECONDS = 180;
@@ -200,17 +202,23 @@ function HostPanel({
       </div>
 
       <div
-        className={`grid h-24 w-24 place-items-center rounded-full text-4xl font-extrabold sm:h-28 sm:w-28 ${
-          isViolet ? "bg-violet" : "bg-pink text-night"
+        className={`relative h-24 w-24 rounded-full p-[3px] sm:h-28 sm:w-28 ${
+          isViolet ? "bg-violet" : "bg-pink"
         } ${leading ? "animate-pulse-ring" : ""}`}
         style={
           {
             "--ring": isViolet ? "rgba(139,54,248,.55)" : "rgba(255,79,173,.55)",
           } as React.CSSProperties
         }
-        aria-hidden
       >
-        {host.initials}
+        <Image
+          src={host.photo}
+          alt=""
+          width={112}
+          height={112}
+          priority
+          className="h-full w-full rounded-full object-cover"
+        />
       </div>
       <p className="mt-3 text-lg font-bold">{host.name}</p>
       <p className="text-center text-sm text-mist">{host.topic}</p>

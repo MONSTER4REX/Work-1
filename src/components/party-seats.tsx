@@ -1,11 +1,21 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 const LAYOUTS = [4, 6, 9] as const;
 type Layout = (typeof LAYOUTS)[number];
 
-const PEOPLE = ["R", "M", "S", "D", "T", "N", "P"];
+// Demo people. Photos: Unsplash License, see public/people/CREDITS.md
+const HOST = { name: "Ishita", photo: "/people/party-host.jpg" };
+const GUESTS = [
+  { name: "Rohan", photo: "/people/guest-1.jpg" },
+  { name: "Meera", photo: "/people/guest-2.jpg" },
+  { name: "Arjun", photo: "/people/guest-3.jpg" },
+  { name: "Dev", photo: "/people/guest-4.jpg" },
+  { name: "Tara", photo: "/people/guest-5.jpg" },
+  { name: "Nikhil", photo: "/people/guest-6.jpg" },
+];
 
 export function PartySeats() {
   const [seats, setSeats] = useState<Layout>(6);
@@ -35,22 +45,34 @@ export function PartySeats() {
           const isHost = i === 0;
           // Leave the last seat or two open, so the room always has space to join.
           const taken = i < Math.max(1, seats - 2);
-          const label = isHost ? "Host" : taken ? `Guest ${i}` : "Open seat";
+          const person = isHost ? HOST : taken ? GUESTS[(i - 1) % GUESTS.length] : null;
           return (
             <li key={i} className="flex flex-col items-center gap-2">
-              <span
-                className={`grid aspect-square w-full max-w-20 place-items-center rounded-full text-xl font-extrabold ${
-                  isHost
-                    ? "brand-gradient"
-                    : taken
-                      ? "bg-night-line"
-                      : "border-2 border-dashed border-night-line text-mist"
-                }`}
-                aria-hidden
-              >
-                {isHost ? "★" : taken ? PEOPLE[(i - 1) % PEOPLE.length] : "+"}
+              {person ? (
+                <span
+                  className={`block aspect-square w-full max-w-20 rounded-full p-[3px] ${
+                    isHost ? "brand-gradient" : "bg-night-line"
+                  }`}
+                >
+                  <Image
+                    src={person.photo}
+                    alt=""
+                    width={80}
+                    height={80}
+                    className="h-full w-full rounded-full object-cover"
+                  />
+                </span>
+              ) : (
+                <span
+                  className="grid aspect-square w-full max-w-20 place-items-center rounded-full border-2 border-dashed border-night-line text-xl font-extrabold text-mist"
+                  aria-hidden
+                >
+                  +
+                </span>
+              )}
+              <span className={`text-xs ${person ? "text-white" : "text-mist"}`}>
+                {person ? (isHost ? `${person.name} · Host` : person.name) : "Open seat"}
               </span>
-              <span className={`text-xs ${taken ? "text-white" : "text-mist"}`}>{label}</span>
             </li>
           );
         })}
