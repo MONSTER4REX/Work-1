@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { PkStage } from "@/components/pk-stage";
 import { PartySeats } from "@/components/party-seats";
+import { StoreButtons } from "@/components/store-buttons";
 
 const NAV = [
   { href: "#rooms", label: "Live rooms" },
@@ -11,7 +12,7 @@ const NAV = [
 
 const EARNING_STEPS = [
   { title: "Go live and receive gifts", body: "Fans send gifts from their coin balance while you stream, host a party room or battle." },
-  { title: "Gifts become points", body: "Every gift you receive is added to your earnings as points, with the rate shown in your studio." },
+  { title: "Gifts become points", body: "Every gift you receive is added to your earnings as points, with the rate shown in the app." },
   { title: "Verify once", body: "Confirm your identity and bank or UPI details a single time before your first withdrawal." },
   { title: "Withdraw to UPI or bank", body: "Request a withdrawal from your available points and follow its status until it lands." },
 ];
@@ -23,11 +24,6 @@ const SAFETY = [
   { title: "Coins are for gifting", body: "Coins can only be spent on gifts. They are never gambled, and viewers can't cash them out." },
 ];
 
-const PLATFORMS = [
-  { name: "Web", detail: "Watch, chat and broadcast from your browser" },
-  { name: "Android", detail: "Google Play" },
-  { name: "iPhone", detail: "App Store" },
-];
 
 function Logo({ size = 36 }: { size?: number }) {
   return (
@@ -147,8 +143,9 @@ export default function Home() {
                 Get paid for the gifts your fans send
               </h2>
               <p className="mt-6 max-w-[40ch] text-lg leading-relaxed text-mist">
-                Your studio shows what you&rsquo;ve earned, what&rsquo;s ready to withdraw and where
-                every payout stands. Stream from your phone or straight from your browser.
+                Go live from your phone, then see what you&rsquo;ve earned, what&rsquo;s ready to
+                withdraw and where every payout stands, all in the app. Apply as a creator after you
+                download it.
               </p>
             </div>
             <ol className="space-y-8">
@@ -182,8 +179,8 @@ export default function Home() {
                 commission you earn from their streams, all from one dashboard.
               </p>
               <p>
-                The full agency portal runs on the web, with a lighter version in the Android and
-                iPhone apps for checking in on the go.
+                Everything runs in the Celebrity Stream app on Android and iPhone, so you can check
+                in on your agency from anywhere.
               </p>
             </div>
           </div>
@@ -210,21 +207,13 @@ export default function Home() {
         <section id="download" className="px-4 pb-20 sm:px-6 lg:pb-28">
           <div className="brand-gradient mx-auto max-w-6xl rounded-[32px] px-6 py-14 sm:px-12 lg:py-20">
             <h2 className="max-w-[16ch] text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-[1] tracking-[-0.03em]">
-              One account on every screen
+              Get Celebrity Stream on your phone
             </h2>
             <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-white/85">
-              Sign in on web, Android or iPhone and pick up where you left off: same coins, same
-              follows, same rooms.
+              Watching, going live, gifting and withdrawals all happen in the app. One account works
+              on Android and iPhone: same coins, same follows, same rooms.
             </p>
-            <ul className="mt-10 grid gap-3 sm:grid-cols-3">
-              {PLATFORMS.map((p) => (
-                <li key={p.name} className="rounded-2xl bg-night/90 px-5 py-4">
-                  <p className="text-lg font-extrabold">{p.name}</p>
-                  <p className="text-sm text-mist">{p.detail}</p>
-                  <p className="mt-3 text-sm font-semibold text-pink-soft">Coming soon</p>
-                </li>
-              ))}
-            </ul>
+            <StoreButtons />
           </div>
         </section>
       </main>

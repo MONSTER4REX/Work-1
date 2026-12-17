@@ -11,7 +11,7 @@ const urbanist = Urbanist({
 export const metadata: Metadata = {
   title: "Celebrity Stream — live rooms, party rooms and PK battles",
   description:
-    "Watch creators go live, join voice party rooms and back your favourite host in PK battles. One account on web, Android and iPhone.",
+    "Watch creators go live, join voice party rooms and back your favourite host in PK battles. Get the app for Android and iPhone.",
   openGraph: {
     title: "Celebrity Stream",
     description: "Live rooms where every gift moves the score.",
